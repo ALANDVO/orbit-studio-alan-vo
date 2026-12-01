@@ -95,4 +95,62 @@ describe('IssueList', () => {
       expect(screen.queryByText('Triage Issue')).not.toBeInTheDocument();
     });
   });
+
+  it('resets filters when reset button is clicked', async () => {
+    const mockFetchIssues = vi.mocked(fetchIssues);
+
+    // Mock returns different issues based on phase filter
+    mockFetchIssues.mockImplementation((params: any) => {
+      if (params.phase === 'backlog') {
+        return Promise.resolve({
+          items: [
+            { id: 1, title: 'Backlog Issue', phase: 'backlog', created_at: '2024-01-01', updated_at: '2024-01-01' },
+          ],
+          total: 1,
+          page: 1,
+          page_size: 20,
+          total_pages: 1,
+        });
+      }
+      return Promise.resolve({
+        items: [
+          { id: 2, title: 'Triage Issue', phase: 'triage', created_at: '2024-01-02', updated_at: '2024-01-02' },
+        ],
+        total: 1,
+        page: 1,
+        page_size: 20,
+        total_pages: 1,
+      });
+    });
+
+    render(<IssueList />);
+    // Initially fetch with no filter returns triage issue
+    await waitFor(() => {
+      expect(screen.getByText('Triage Issue')).toBeInTheDocument();
+    });
+
+    // Apply phase filter of 'backlog' to show backlog issue
+    const phaseSelect = screen.getByRole('combobox');
+    act(() => {
+      phaseSelect.value = 'backlog';
+      phaseSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('Backlog Issue')).toBeInTheDocument();
+      expect(screen.queryByText('Triage Issue')).not.toBeInTheDocument();
+    });
+
+    // Click the Reset button
+    const resetButton = screen.getByRole('button', { name: /reset/i });
+    act(() => {
+      resetButton.click();
+    });
+
+    // After reset, should show triage issue (no filter = all phases, initial state)
+    await waitFor(() => {
+      expect(screen.getByText('Triage Issue')).toBeInTheDocument();
+      expect(screen.queryByText('Backlog Issue')).not.toBeInTheDocument();
+    });
+  });
 });
