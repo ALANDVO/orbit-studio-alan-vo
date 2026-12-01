@@ -47,6 +47,12 @@ export default function IssueList() {
     setPage(prev => Math.max(1, prev + delta));
   };
 
+  const handleResetFilters = () => {
+    setSearch('');
+    setPhase(undefined);
+    setPage(1);
+  };
+
   if (loading) return <div className="loading">Loading issues...</div>;
   if (error) return <div className="error">Error: {error}</div>;
   if (!issues) return <div className="empty">No data</div>;
@@ -67,6 +73,7 @@ export default function IssueList() {
             <option key={p} value={p}>{p}</option>
           ))}
         </select>
+        <button onClick={handleResetFilters}>Reset</button>
       </div>
 
       <ul>
