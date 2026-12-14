@@ -53,7 +53,7 @@
     {
       "id": "issue-tracker-ui",
       "title": "Issue Tracker UI: React dashboard for managing issues",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Issue list page with pagination, search, filter by phase",
         "Create/edit issue modal with validation",
