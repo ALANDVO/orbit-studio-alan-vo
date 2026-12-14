@@ -43,7 +43,7 @@ Tests: `backend/tests/test_issues.py`
 
 ### issue-tracker-ui — Issue Tracker UI: React dashboard for managing issues
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Issue list page with pagination, search, filter by phase
