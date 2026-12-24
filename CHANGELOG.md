@@ -1,8 +1,23 @@
 # Changelog
 
-## 1.8.0 — work-in-progress checkpoint
+## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.8.0 — work-in-progress checkpoint
+
+### Added
+- LLM Explanation Engine: POST /api/issues/{id}/explain endpoint returning opt-in advisory explanations
+  - Graceful degradation when no LLM key configured
+  - Provider/model info included in response
+  - 5 backend tests covering: no-LLM-key path, LLM-key path, 404 for missing issue, 
+    Anthropic provider, Gemini provider
+- test_explain.py added with 5 tests
+
+### Fixed
+- None
+
+Known issues: STATUS.md.
 
 ## 1.7.0 — work-in-progress checkpoint
 
