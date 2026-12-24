@@ -1,6 +1,6 @@
 # Orbit Studio — Alan Vo
 
-Current version: `1.8.0`.
+Current version: `1.9.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -122,6 +122,12 @@ GET /
 Response: { "message": "Orbit Studio API", "version": "1.0.0", "docs": "/docs" }
 ```
 
+### POST /api/issues/{id}/explain
+```
+POST /api/issues/{id}/explain
+Response: { "explanation": "Advisory: Issue 'Title' is in phase 'backlog'. Consider reviewing for completeness and clarity.", "provider": "openai-compatible", "model": "gpt-4o-mini" }
+```
+
 ## Security Limitations
 
 - Demo mode binds to localhost only; refuses to start in production without proper credentials
@@ -138,6 +144,7 @@ Response: { "message": "Orbit Studio API", "version": "1.0.0", "docs": "/docs" }
 | LLM_MODEL | Model identifier | No |
 | LLM_BASE_URL | Base URL for OpenAI-compatible/Ollama | No |
 | LLM_API_KEY | API key for LLM provider | Yes (for LLM features) |
+| LLM_EXPLAIN_ENABLED | Enable opt-in advisory explanations | No |
 
 ## SSO/SAML Setup
 
