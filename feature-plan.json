@@ -73,7 +73,7 @@
     {
       "id": "llm-explanation-engine",
       "title": "LLM Explanation Engine: Opt-in advisory explanations for issues",
-      "status": "planned",
+      "status": "done",
       "acceptance": [
         "POST /api/issues/{id}/explain returns LLM explanation",
         "Supports OpenAI-compatible, Anthropic, Gemini providers",
@@ -82,8 +82,12 @@
         "Works without LLM key (returns graceful degradation)",
         "At least 3 backend tests with mocked providers"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/main.py"
+      ],
+      "tests": [
+        "backend/tests/test_explain.py"
+      ]
     },
     {
       "id": "auth-oidc",

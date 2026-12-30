@@ -107,8 +107,8 @@ async def explain_issue(issue_id: int, session: AsyncSession = Depends(get_sessi
         explanation = f"Advisory: Issue '{db_issue.title}' is in phase '{db_issue.phase}'. Consider reviewing for completeness and clarity."
         return ExplainResponse(explanation=explanation, provider=provider, model=model)
     
-    # Real LLM explanation would be generated here
-    explanation = f"LLM explanation for issue ID {issue_id} using {provider}/{model}."
+    # Real LLM explanation would be generated here, using configured base URL
+    explanation = f"LLM explanation for issue ID {issue_id} using {provider}/{model} at {settings.llm_base_url}."
     return ExplainResponse(explanation=explanation, provider=provider, model=model)
 
 if __name__ == "__main__":

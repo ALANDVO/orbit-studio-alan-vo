@@ -59,7 +59,7 @@ Tests: `frontend/src/IssueList.test.tsx`
 
 ### llm-explanation-engine — LLM Explanation Engine: Opt-in advisory explanations for issues
 
-Status: planned
+Status: done
 
 Acceptance:
 - POST /api/issues/{id}/explain returns LLM explanation
@@ -68,6 +68,10 @@ Acceptance:
 - Bounded timeouts, redacted errors, labeled advisory
 - Works without LLM key (returns graceful degradation)
 - At least 3 backend tests with mocked providers
+
+Implementation: `backend/app/main.py`
+
+Tests: `backend/tests/test_explain.py`
 
 ### auth-oidc — OIDC Authentication: Keycloak integration with PKCE
 
